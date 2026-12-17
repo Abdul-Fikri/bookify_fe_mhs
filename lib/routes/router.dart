@@ -55,7 +55,7 @@ final router = GoRouter(
         GoRoute(
           path: 'businesses',
           name: Routes.businesses,
-          builder: (context, state) => const BusinessesPage(),
+          builder: (context, state) => BusinessesPage(),
         ),
         GoRoute(
           path: 'services',
