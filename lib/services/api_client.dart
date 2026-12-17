@@ -84,6 +84,19 @@ class ApiClient {
     await prefs.setString(_tokenKey, token);
   }
 
+  Map<String, dynamic> paginationQuery({
+    int page = 1,
+    int perPage = 20,
+    Map<String, dynamic>? extra, // contoh:  extra: {'q': search, 'city': city},
+  }) {
+    return {
+      'page': page,
+      'per_page': perPage,
+      if (extra != null)
+        ...extra..removeWhere((key, value) => value == null || value == ''),
+    };
+  }
+
   Future<void> clearToken() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
