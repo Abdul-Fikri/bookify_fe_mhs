@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'add_business_page.dart';
+
 import '../../bloc/bloc.dart';
 
 class BusinessesPage extends StatelessWidget {
@@ -17,6 +19,22 @@ class BusinessesPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("BUSINESSES (MHS 1)"),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BlocProvider.value(
+                    value: context.read<BusinessBloc>(),
+                    child: AddBusinessPage(),
+                  ),
+                ),
+              );
+            },
+            icon: const Icon(Icons.add),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -40,8 +58,8 @@ class BusinessesPage extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () {
                     context.read<BusinessBloc>().add(
-                          BusinessEventLoad(page: 1, q: searchC.text.trim()),
-                        );
+                      BusinessEventLoad(page: 1, q: searchC.text.trim()),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
@@ -112,11 +130,11 @@ class BusinessesPage extends StatelessWidget {
                                   ? null
                                   : () {
                                       context.read<BusinessBloc>().add(
-                                            BusinessEventLoad(
-                                              page: result.currentPage - 1,
-                                              q: searchC.text.trim(),
-                                            ),
-                                          );
+                                        BusinessEventLoad(
+                                          page: result.currentPage - 1,
+                                          q: searchC.text.trim(),
+                                        ),
+                                      );
                                     },
                               child: const Text("Prev"),
                             ),
@@ -128,11 +146,11 @@ class BusinessesPage extends StatelessWidget {
                                   ? null
                                   : () {
                                       context.read<BusinessBloc>().add(
-                                            BusinessEventLoad(
-                                              page: result.currentPage + 1,
-                                              q: searchC.text.trim(),
-                                            ),
-                                          );
+                                        BusinessEventLoad(
+                                          page: result.currentPage + 1,
+                                          q: searchC.text.trim(),
+                                        ),
+                                      );
                                     },
                               child: const Text("Next"),
                             ),
