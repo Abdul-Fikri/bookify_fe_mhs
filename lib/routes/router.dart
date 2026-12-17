@@ -1,0 +1,109 @@
+import 'package:go_router/go_router.dart';
+
+import '../pages/bookings/bookings_page.dart';
+import '../pages/businesses/businesses_page.dart';
+import '../pages/error.dart';
+import '../pages/auth/forgot_password.dart';
+import '../pages/home.dart';
+import '../pages/auth/login.dart';
+import '../pages/auth/profile.dart';
+import '../pages/auth/register.dart';
+import '../pages/auth/reset_password.dart';
+import '../pages/reviews/reviews_page.dart';
+import '../pages/schedules/schedules_page.dart';
+import '../pages/services/services_page.dart';
+import '../services/auth_service.dart';
+
+export 'package:go_router/go_router.dart';
+
+part 'route_name.dart';
+
+final _authService = AuthService();
+
+const _publicPaths = {
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/reset-password',
+};
+
+final router = GoRouter(
+  redirect: (context, state) async {
+    final isLoggedIn = await _authService.hasToken();
+    final isPublic = _publicPaths.contains(state.matchedLocation);
+
+    if (!isLoggedIn && !isPublic) {
+      return '/login';
+    }
+    if (isLoggedIn && isPublic) {
+      return '/';
+    }
+    return null;
+  },
+  errorBuilder: (context, state) => const ErrorPage(),
+  routes: [
+    GoRoute(
+      path: '/',
+      name: Routes.home,
+      builder: (context, state) => const HomePage(),
+      routes: [
+        GoRoute(
+          path: 'profile',
+          name: Routes.profile,
+          builder: (context, state) => ProfilePage(),
+        ),
+        GoRoute(
+          path: 'businesses',
+          name: Routes.businesses,
+          builder: (context, state) => const BusinessesPage(),
+        ),
+        GoRoute(
+          path: 'services',
+          name: Routes.services,
+          builder: (context, state) => const ServicesPage(),
+        ),
+        GoRoute(
+          path: 'schedules',
+          name: Routes.schedules,
+          builder: (context, state) => const SchedulesPage(),
+        ),
+        GoRoute(
+          path: 'bookings',
+          name: Routes.bookings,
+          builder: (context, state) => const BookingsPage(),
+        ),
+        GoRoute(
+          path: 'reviews',
+          name: Routes.reviews,
+          builder: (context, state) => const ReviewsPage(),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/login',
+      name: Routes.login,
+      builder: (context, state) => LoginPage(),
+    ),
+    GoRoute(
+      path: '/register',
+      name: Routes.register,
+      builder: (context, state) => RegisterPage(),
+    ),
+    GoRoute(
+      path: '/forgot-password',
+      name: Routes.forgotPassword,
+      builder: (context, state) => ForgotPasswordPage(),
+    ),
+    GoRoute(
+      path: '/reset-password',
+      name: Routes.resetPassword,
+      builder: (context, state) {
+        final extra = state.extra as Map<String, String>?;
+        return ResetPasswordPage(
+          initialEmail: extra?['email'],
+          initialToken: extra?['token'],
+        );
+      },
+    ),
+  ],
+);
