@@ -12,6 +12,24 @@ class BusinessStateLoaded extends BusinessState {
   final PaginatedResponse<Business> result;
 }
 
+class BusinessStateSaved extends BusinessState {
+  final String message;
+
+  BusinessStateSaved(this.message);
+}
+
+class BusinessStateUpdated extends BusinessState{
+  final Business business;
+
+  BusinessStateUpdated(this.business);
+} 
+
+class BusinessStateDeleted extends BusinessState{
+  final String message;
+
+  BusinessStateDeleted(this.message);
+}
+
 class BusinessStateError extends BusinessState {
   BusinessStateError(this.message);
 

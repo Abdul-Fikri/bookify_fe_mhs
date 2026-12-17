@@ -15,3 +15,20 @@ class BusinessEventLoad extends BusinessEvent {
   final String? q;
   final String? city;
 }
+
+class BusinessEventSave extends BusinessEvent {
+  final Business business;
+  
+  BusinessEventSave(this.business);
+}
+
+class BusinessEventUpdate extends BusinessEvent {
+  final Business business;
+
+  BusinessEventUpdate(this.business);
+}
+
+class BusinessEventDelete extends BusinessEvent{
+  final String id;
+  BusinessEventDelete(this.id);
+}
