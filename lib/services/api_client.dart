@@ -47,12 +47,12 @@ class ApiClient {
 
     const port = String.fromEnvironment('API_PORT', defaultValue: '8010');
     if (kIsWeb) {
-      return 'http://localhost:$port/api/v1';
+      return 'http://192.168.10.147:8010';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:$port/api/v1';
+      return 'http://192.168.10.147:8010';
     }
-    return 'http://localhost:$port/api/v1';
+    return 'http://192.168.10.147:8010';
   }
 
   static Dio _createDio() {
