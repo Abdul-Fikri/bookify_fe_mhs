@@ -28,6 +28,19 @@ class BusinessBloc extends Bloc<BusinessEvent, BusinessState> {
         emit(BusinessStateError(e.toString()));
       }
     });
+
+    on<BusinessEventSave>(((event, emit) async {
+      try{
+      emit(BusinessStateLoading());
+      await _service.postBusiness(event.business);
+      emit(BusinessStateSaved('Data di updated'));
+      }on ApiException catch (e) {
+        emit(BusinessStateError(e.message));
+      } catch (e) {
+        emit(BusinessStateError(e.toString()));
+      }
+
+    }));
   }
 
   final BusinessService _service;
