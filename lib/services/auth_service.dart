@@ -25,7 +25,7 @@ class AuthService {
   }) async {
     try {
       final response = await _client.dio.post<Map<String, dynamic>>(
-        '/api/v1/auth/register',
+        '/auth/register',
         data: {'name': name, 'email': email, 'password': password},
       );
       final result = TokenResponse.fromJson(response.data!);

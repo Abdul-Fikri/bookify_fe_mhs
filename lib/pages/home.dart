@@ -9,11 +9,31 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menus = [
-      (title: "Businesses (Mhs 1)", icon: Icons.storefront, route: Routes.businesses),
-      (title: "Services (Mhs 2)", icon: Icons.design_services, route: Routes.services),
-      (title: "Schedules (Mhs 3)", icon: Icons.schedule, route: Routes.schedules),
-      (title: "Bookings (Mhs 4)", icon: Icons.calendar_month, route: Routes.bookings),
-      (title: "Reviews (Mhs 5)", icon: Icons.rate_review, route: Routes.reviews),
+      (
+        title: "Businesses (Mhs 1)",
+        icon: Icons.storefront,
+        route: Routes.businesses,
+      ),
+      (
+        title: "Services (Mhs 2)",
+        icon: Icons.design_services,
+        route: Routes.services,
+      ),
+      (
+        title: "Schedules (Mhs 3)",
+        icon: Icons.schedule,
+        route: Routes.schedules,
+      ),
+      (
+        title: "Bookings (Mhs 4)",
+        icon: Icons.calendar_month,
+        route: Routes.bookings,
+      ),
+      (
+        title: "Reviews (Mhs 5)",
+        icon: Icons.rate_review,
+        route: Routes.reviews,
+      ),
       (title: "Profile", icon: Icons.person, route: Routes.profile),
     ];
 
@@ -32,10 +52,7 @@ class HomePage extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text("HOME"),
-          centerTitle: true,
-        ),
+        appBar: AppBar(title: const Text("HOME"), centerTitle: true),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
@@ -63,10 +80,7 @@ class HomePage extends StatelessWidget {
                         children: [
                           Icon(item.icon, size: 36),
                           const SizedBox(height: 10),
-                          Text(
-                            item.title,
-                            textAlign: TextAlign.center,
-                          ),
+                          Text(item.title, textAlign: TextAlign.center),
                         ],
                       ),
                     ),

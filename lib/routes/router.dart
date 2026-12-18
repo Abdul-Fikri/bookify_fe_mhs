@@ -75,7 +75,15 @@ final router = GoRouter(
         GoRoute(
           path: 'reviews',
           name: Routes.reviews,
-          builder: (context, state) => const ReviewsPage(),
+          builder: (context, state) => ReviewsPage(),
+        ),
+        GoRoute(
+          path: 'businesses/:id/reviews',
+          name: 'business-reviews',
+          builder: (context, state) {
+            final businessId = int.parse(state.pathParameters['id']!);
+            return ReviewsPage(businessId: businessId);
+          },
         ),
       ],
     ),
