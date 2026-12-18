@@ -1,3 +1,4 @@
+import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../pages/bookings/bookings_page.dart';
@@ -71,6 +72,13 @@ final router = GoRouter(
           path: 'bookings',
           name: Routes.bookings,
           builder: (context, state) => const BookingsPage(),
+          routes: [
+            GoRoute(
+              path: 'tambah',
+              name: Routes.bookingAdd,
+              builder: (context, state) => const AddBookingPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: 'reviews',
