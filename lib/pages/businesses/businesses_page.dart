@@ -1,6 +1,5 @@
+import 'package:bookify_fe_mhs/routes/router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'add_business_page.dart';
 
 import '../../bloc/bloc.dart';
 
@@ -17,25 +16,17 @@ class BusinessesPage extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("BUSINESSES (MHS 1)"),
-        actions: [
-          IconButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => BlocProvider.value(
-                    value: context.read<BusinessBloc>(),
-                    child: AddBusinessPage(),
-                  ),
-                ),
-              );
-            },
-            icon: const Icon(Icons.add),
-          ),
-        ],
+      appBar: AppBar(title: const Text("BUSINESSES (MHS 1)")),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          context.pushNamed(
+            Routes.addBusiness
+          );
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('+ Business'),
       ),
+
       body: Column(
         children: [
           Padding(

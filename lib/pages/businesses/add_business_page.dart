@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:bookify_fe_mhs/routes/router.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 import '../../bloc/bloc.dart';
 import '../../models/business.dart';
@@ -35,7 +36,7 @@ class AddBusinessPage extends StatelessWidget {
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(state.message)));
             context.read<BusinessBloc>().add(BusinessEventLoad());
-            Navigator.pop(context);
+            context.pop();
           }
         },
         builder: (context, state) {
@@ -44,7 +45,7 @@ class AddBusinessPage extends StatelessWidget {
             children: [
               TextField(
                 controller: nameC,
-                decoration: const InputDecoration(labelText: "Nama Bisnis"),
+                decoration: const InputDecoration(labelText: "Name Bussines"),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -54,12 +55,12 @@ class AddBusinessPage extends StatelessWidget {
               const SizedBox(height: 12),
               TextField(
                 controller: descriptionC,
-                decoration: const InputDecoration(labelText: "Deskripsi"),
+                decoration: const InputDecoration(labelText: "Deskription"),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: phoneC,
-                decoration: const InputDecoration(labelText: "Telepon"),
+                decoration: const InputDecoration(labelText: "Phone numbers"),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -69,25 +70,13 @@ class AddBusinessPage extends StatelessWidget {
               const SizedBox(height: 12),
               TextField(
                 controller: addressC,
-                decoration: const InputDecoration(labelText: "Alamat"),
+                decoration: const InputDecoration(labelText: "address"),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: cityC,
-                decoration: const InputDecoration(labelText: "Kota"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: timezoneC,
-                decoration: const InputDecoration(labelText: "Timezone"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: confirmationModeC,
-                decoration: const InputDecoration(
-                  labelText: "Confirmation Mode",
-                ),
-              ),
+                decoration: const InputDecoration(labelText: "city"),
+              ),            
               const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: state is BusinessStateLoading
@@ -113,8 +102,8 @@ class AddBusinessPage extends StatelessWidget {
                           city: cityC.text.trim().isEmpty
                               ? null
                               : cityC.text.trim(),
-                          timezone: timezoneC.text,
-                          confirmationMode: confirmationModeC.text.trim(),
+                          timezone: 'Asia/Jakarta',
+                          confirmationMode: 'automatic',
                           status: 'active',
                           createdAt: '',
                           updatedAt: ''
