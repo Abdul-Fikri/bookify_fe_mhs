@@ -6,8 +6,18 @@ class BookingStateInitial extends BookingState {}
 
 class BookingStateLoading extends BookingState {}
 
-class BookingStateError extends BookingState {
-  BookingStateError(this.message);
-
-  final String message;
+final class BookingStateLoadedList extends BookingState {
+  final List<Booking> list;
+  BookingStateLoadedList(this.list);
 }
+
+final class BookingStateSaved extends BookingState {
+  final String message;
+  BookingStateSaved(this.message);
+}
+
+final class BookingStateError extends BookingState {
+  final String message;
+  BookingStateError(this.message);
+}
+

@@ -42,15 +42,15 @@ class BusinessService {
     }
   }
 
-  Future<Business> updateBusiness({required String id}) async {
-    try{
-      final response = await _client.dio.post<Map<String, dynamic>>(
-        '/businesses',
-        data: business.toJson(),
-      );
-      return Business.fromJson(response.data ?? const {});
-    } on DioException catch (e) {
-      throw ApiException(_client.extractErrorMessage(e));
-    }
-  }
+  // Future<Business> updateBusiness({required String id}) async {
+  //   try{
+  //     final response = await _client.dio.post<Map<String, dynamic>>(
+  //       '/businesses',
+  //       data: business.toJson(),
+  //     );
+  //     return Business.fromJson(response.data ?? const {});
+  //   } on DioException catch (e) {
+  //     throw ApiException(_client.extractErrorMessage(e));
+  //   }
+  // }
 }

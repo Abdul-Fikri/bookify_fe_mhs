@@ -34,6 +34,7 @@ class HomePage extends StatelessWidget {
         icon: Icons.rate_review,
         route: Routes.reviews,
       ),
+
       (title: "Profile", icon: Icons.person, route: Routes.profile),
     ];
 

@@ -1,3 +1,5 @@
+import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
+import 'package:bookify_fe_mhs/pages/reviews/business_review_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../pages/bookings/bookings_page.dart';
@@ -9,7 +11,7 @@ import '../pages/auth/login.dart';
 import '../pages/auth/profile.dart';
 import '../pages/auth/register.dart';
 import '../pages/auth/reset_password.dart';
-import '../pages/reviews/reviews_page.dart';
+import '../pages/reviews/my_reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
 import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
@@ -56,6 +58,13 @@ final router = GoRouter(
           path: 'businesses',
           name: Routes.businesses,
           builder: (context, state) => BusinessesPage(),
+          routes: [
+            GoRoute(
+              path: 'businessReview',
+              name: Routes.businessReview,
+              builder: (contect, state) => const BusinessReviewsPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: 'services',
@@ -71,19 +80,18 @@ final router = GoRouter(
           path: 'bookings',
           name: Routes.bookings,
           builder: (context, state) => const BookingsPage(),
+          routes: [
+            GoRoute(
+              path: 'tambah',
+              name: Routes.bookingAdd,
+              builder: (context, state) => const AddBookingPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: 'reviews',
           name: Routes.reviews,
           builder: (context, state) => ReviewsPage(),
-        ),
-        GoRoute(
-          path: 'businesses/:id/reviews',
-          name: 'business-reviews',
-          builder: (context, state) {
-            final businessId = int.parse(state.pathParameters['id']!);
-            return ReviewsPage(businessId: businessId);
-          },
         ),
       ],
     ),

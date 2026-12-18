@@ -13,4 +13,10 @@ abstract class Routes {
   static const register = 'register';
   static const forgotPassword = 'forgotPassword';
   static const resetPassword = 'resetPassword';
+  // Route Booking
+  static const bookingAdd = 'bookingAdd';
+
+  // Route Reviews
+
+  static const businessReview = 'businessReview';
 }
