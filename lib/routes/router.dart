@@ -13,6 +13,7 @@ import '../pages/reviews/reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
 import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
+import '../pages/layanan/add_layanan_page.dart';
 
 export 'package:go_router/go_router.dart';
 
@@ -57,11 +58,20 @@ final router = GoRouter(
           name: Routes.businesses,
           builder: (context, state) => BusinessesPage(),
         ),
+
         GoRoute(
           path: 'services',
           name: Routes.services,
           builder: (context, state) => LayananPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addservices,
+              builder: (context, state) => const AddLayananPage(),
+            ),
+          ],
         ),
+
         GoRoute(
           path: 'schedules',
           name: Routes.schedules,

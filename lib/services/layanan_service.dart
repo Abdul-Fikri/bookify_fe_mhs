@@ -22,9 +22,7 @@ class LayananService {
         queryParameters: _client.paginationQuery(
           page: page,
           perPage: perPage,
-          extra: {
-            if (q != null && q.isNotEmpty) 'q': q,
-          },
+          extra: {if (q != null && q.isNotEmpty) 'q': q},
         ),
       );
 
@@ -66,14 +64,10 @@ class LayananService {
     var hasMore = true;
 
     while (hasMore) {
-      final result = await businessService.getBusinesses(
-        page: businessPage,
-      );
+      final result = await businessService.getBusinesses(page: businessPage);
 
       final services = await Future.wait(
-        result.data.map(
-          (business) => _getAllForBusiness(business.id, q: q),
-        ),
+        result.data.map((business) => _getAllForBusiness(business.id, q: q)),
       );
 
       businesses.addAll(services.expand((items) => items));
@@ -94,23 +88,13 @@ class LayananService {
     );
   }
 
-  Future<List<Layanan>> _getAllForBusiness(
-    int businessId, {
-    String? q,
-  }) async {
-    final firstPage = await getLayanan(
-      businessId: businessId,
-      q: q,
-    );
+  Future<List<Layanan>> _getAllForBusiness(int businessId, {String? q}) async {
+    final firstPage = await getLayanan(businessId: businessId, q: q);
 
     final services = List<Layanan>.from(firstPage.data);
 
     for (var page = 2; page <= firstPage.lastPage; page++) {
-      final result = await getLayanan(
-        businessId: businessId,
-        page: page,
-        q: q,
-      );
+      final result = await getLayanan(businessId: businessId, page: page, q: q);
 
       services.addAll(result.data);
     }
@@ -118,19 +102,46 @@ class LayananService {
     return services;
   }
 
-  Future<Layanan> postLayanan(
-    int businessId,
-    Layanan layanan,
-  ) async {
+  Future<Layanan> postLayanan(int businessId, Layanan layanan) async {
     try {
-      final response = await _client.dio.post<Map<String, dynamic>>(
+      final response = await _client.dio.post<dynamic>(
         '/businesses/$businessId/services',
         data: layanan.toJson(),
       );
 
-      return Layanan.fromJson(response.data ?? const {});
+      final raw = response.data;
+      if (raw is Map<String, dynamic>) {
+        final nested = raw['data'];
+        if (nested is Map<String, dynamic>) {
+          return Layanan.fromJson(nested);
+        }
+        return Layanan.fromJson(raw);
+      }
+
+      throw const FormatException(
+        'Format respons post layanan tidak didukung.',
+      );
     } on DioException catch (e) {
-      throw ApiException(_client.extractErrorMessage(e));
+      final status = e.response?.statusCode;
+      final body = e.response?.data;
+      throw ApiException(
+        '${_client.extractErrorMessage(e)} (HTTP ${status ?? '-'}): $body',
+      );
+    }
+  }
+
+  Future<void> deleteLayanan(int businessId, String serviceId) async {
+    try {
+      await _client.dio.delete<dynamic>(
+        '/businesses/$businessId/services/$serviceId',
+      );
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      final body = e.response?.data;
+
+      throw ApiException(
+        '${_client.extractErrorMessage(e)} (HTTP ${status ?? '-'}): $body',
+      );
     }
   }
 }

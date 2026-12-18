@@ -1,3 +1,4 @@
+import 'package:bookify_fe_mhs/routes/router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../bloc/bloc.dart';
@@ -17,7 +18,19 @@ class LayananPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("LAYANAN"),
+        title: const Text('LAYANAN'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                context.pushNamed(Routes.addservices);
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Tambah'),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -30,16 +43,14 @@ class LayananPage extends StatelessWidget {
                     autocorrect: false,
                     controller: searchC,
                     decoration: InputDecoration(
-                      labelText: "Cari nama layanan",
+                      labelText: 'Cari nama layanan',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(9),
                       ),
                     ),
                     onSubmitted: (_) {
                       bloc.add(
-                        LayananEventLoad(
-                          q: searchC.text.trim(),
-                        ),
+                        LayananEventLoad(q: searchC.text.trim()),
                       );
                     },
                   ),
@@ -48,9 +59,7 @@ class LayananPage extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () {
                     bloc.add(
-                      LayananEventLoad(
-                        q: searchC.text.trim(),
-                      ),
+                      LayananEventLoad(q: searchC.text.trim()),
                     );
                   },
                   style: ElevatedButton.styleFrom(
@@ -62,7 +71,7 @@ class LayananPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(9),
                     ),
                   ),
-                  child: const Text("CARI"),
+                  child: const Text('CARI'),
                 ),
               ],
             ),
@@ -73,6 +82,16 @@ class LayananPage extends StatelessWidget {
                 if (state is LayananStateError) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(state.message)),
+                  );
+                }
+
+                if (state is LayananStateDeleted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(state.message)),
+                  );
+
+                  bloc.add(
+                    LayananEventLoad(q: searchC.text.trim()),
                   );
                 }
               },
@@ -88,7 +107,7 @@ class LayananPage extends StatelessWidget {
 
                   if (result.data.isEmpty) {
                     return const Center(
-                      child: Text("Belum ada data layanan."),
+                      child: Text('Belum ada data layanan.'),
                     );
                   }
 
@@ -112,12 +131,70 @@ class LayananPage extends StatelessWidget {
                               child: ListTile(
                                 title: Text(layanan.name),
                                 subtitle: Text(
-                                  "${layanan.description ?? '-'}\n"
-                                  "Durasi: ${layanan.durationMinutes} menit\n"
-                                  "Harga: Rp ${layanan.price}",
+                                  '${layanan.description ?? '-'}\n'
+                                  'Durasi: ${layanan.durationMinutes} menit\n'
+                                  'Harga: Rp ${layanan.price}',
                                 ),
                                 isThreeLine: true,
-                                trailing: Text(layanan.status),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(layanan.status),
+                                    IconButton(
+                                      tooltip: 'Hapus layanan',
+                                      icon: const Icon(
+                                        Icons.delete,
+                                        color: Colors.red,
+                                      ),
+                                      onPressed: () {
+                                        showDialog(
+                                          context: context,
+                                          builder: (dialogContext) {
+                                            return AlertDialog(
+                                              title: const Text(
+                                                'Hapus Layanan',
+                                              ),
+                                              content: Text(
+                                                'Yakin ingin menghapus '
+                                                '${layanan.name}?',
+                                              ),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.pop(
+                                                      dialogContext,
+                                                    );
+                                                  },
+                                                  child: const Text('Batal'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.pop(
+                                                      dialogContext,
+                                                    );
+
+                                                    bloc.add(
+                                                      LayananEventDelete(
+                                                        layanan.businessId,
+                                                        layanan.id.toString(),
+                                                      ),
+                                                    );
+                                                  },
+                                                  child: const Text(
+                                                    'Hapus',
+                                                    style: TextStyle(
+                                                      color: Colors.red,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },
@@ -140,11 +217,11 @@ class LayananPage extends StatelessWidget {
                                         ),
                                       );
                                     },
-                              child: const Text("Prev"),
+                              child: const Text('Prev'),
                             ),
                             Text(
-                              "Hal ${result.currentPage} / "
-                              "${result.lastPage} (${result.total})",
+                              'Hal ${result.currentPage} / '
+                              '${result.lastPage} (${result.total})',
                             ),
                             OutlinedButton(
                               onPressed: !result.hasMore
@@ -157,7 +234,7 @@ class LayananPage extends StatelessWidget {
                                         ),
                                       );
                                     },
-                              child: const Text("Next"),
+                              child: const Text('Next'),
                             ),
                           ],
                         ),
@@ -166,8 +243,14 @@ class LayananPage extends StatelessWidget {
                   );
                 }
 
+                if (state is LayananStateError) {
+                  return Center(
+                    child: Text(state.message),
+                  );
+                }
+
                 return const Center(
-                  child: Text("Silakan muat data layanan."),
+                  child: Text('Silakan muat data layanan.'),
                 );
               },
             ),
