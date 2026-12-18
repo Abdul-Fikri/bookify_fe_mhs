@@ -11,7 +11,7 @@ import '../pages/auth/register.dart';
 import '../pages/auth/reset_password.dart';
 import '../pages/reviews/reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
-import '../pages/services/services_page.dart';
+import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
 
 export 'package:go_router/go_router.dart';
@@ -55,7 +55,7 @@ final router = GoRouter(
         GoRoute(
           path: 'businesses',
           name: Routes.businesses,
-          builder: (context, state) => const BusinessesPage(),
+          builder: (context, state) => BusinessesPage(),
         ),
         GoRoute(
           path: 'services',
