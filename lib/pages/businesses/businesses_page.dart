@@ -19,9 +19,7 @@ class BusinessesPage extends StatelessWidget {
       appBar: AppBar(title: const Text("BUSINESSES (MHS 1)")),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          context.pushNamed(
-            Routes.addBusiness
-          );
+          context.pushNamed(Routes.addBusiness);
         },
         icon: const Icon(Icons.add),
         label: const Text('+ Business'),
@@ -104,8 +102,32 @@ class BusinessesPage extends StatelessWidget {
                               ),
                               child: ListTile(
                                 title: Text(biz.name),
-                                subtitle: Text(biz.city ?? '-'),
-                                trailing: Text(biz.status),
+                                subtitle: Text('${biz.city ?? '-'} • Owner: ${biz.owner?.name ?? '-'}'),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(biz.status),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.edit),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.editBusiness,
+                                          extra: biz,
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete),
+                                      onPressed: () {
+                                          context.read<BusinessBloc>().add(
+                                            BusinessEventDelete(biz.id.toString()),
+                                          );
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },

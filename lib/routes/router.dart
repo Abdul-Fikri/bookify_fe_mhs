@@ -1,4 +1,6 @@
+import 'package:bookify_fe_mhs/models/business.dart';
 import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../pages/bookings/bookings_page.dart';
@@ -62,8 +64,16 @@ final router = GoRouter(
               path: 'add',
               name: Routes.addBusiness,
               builder: (context, state) => AddBusinessPage(),
-              )
-          ]
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return EditBusinessPage(business: business);
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: 'services',

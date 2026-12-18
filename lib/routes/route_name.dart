@@ -8,6 +8,7 @@ abstract class Routes {
   static const schedules = 'schedules';
   static const bookings = 'bookings';
   static const addBusiness = 'addBusiness';
+  static const editBusiness = 'editBusiness';
   static const reviews = 'reviews';
   static const error = 'error';
   static const login = 'login';

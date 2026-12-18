@@ -25,7 +25,7 @@ class AddBusinessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Tambah Bisnis +")),
+      appBar: AppBar(title: const Text("Add Bisnis +")),
       body: BlocConsumer<BusinessBloc, BusinessState>(
         listener: (context, state) {
           if (state is BusinessStateError) {
