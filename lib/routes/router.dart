@@ -60,7 +60,7 @@ final router = GoRouter(
         GoRoute(
           path: 'services',
           name: Routes.services,
-          builder: (context, state) => const ServicesPage(),
+          builder: (context, state) => LayananPage(),
         ),
         GoRoute(
           path: 'schedules',
