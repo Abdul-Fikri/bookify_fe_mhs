@@ -8,6 +8,8 @@ class LayananPage extends StatelessWidget {
 
   final TextEditingController searchC = TextEditingController();
 
+  String selectedStatus = 'Semua';
+
   @override
   Widget build(BuildContext context) {
     final bloc = context.read<LayananBloc>();
@@ -76,6 +78,40 @@ class LayananPage extends StatelessWidget {
               ],
             ),
           ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
+              children: [
+                const Text('Status:'),
+                const SizedBox(width: 10),
+                DropdownButton<String>(
+                  value: selectedStatus,
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'Semua',
+                      child: Text('Semua'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'active',
+                      child: Text('Active'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'inactive',
+                      child: Text('Inactive'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      selectedStatus = value;
+                      (context as Element).markNeedsBuild();
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+
           Expanded(
             child: BlocConsumer<LayananBloc, LayananState>(
               listener: (context, state) {
@@ -105,7 +141,12 @@ class LayananPage extends StatelessWidget {
                 if (state is LayananStateLoaded) {
                   final result = state.result;
 
-                  if (result.data.isEmpty) {
+                  final filteredData = result.data.where((layanan) {
+                    return selectedStatus == 'Semua' ||
+                        layanan.status.toLowerCase() == selectedStatus;
+                  }).toList();
+
+                  if (filteredData.isEmpty) {
                     return const Center(
                       child: Text('Belum ada data layanan.'),
                     );
@@ -118,11 +159,11 @@ class LayananPage extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                             horizontal: 20,
                           ),
-                          itemCount: result.data.length,
+                          itemCount: filteredData.length,
                           separatorBuilder: (_, _) =>
                               const SizedBox(height: 12),
                           itemBuilder: (context, index) {
-                            final layanan = result.data[index];
+                            final layanan = filteredData[index];
 
                             return Card(
                               shape: RoundedRectangleBorder(
