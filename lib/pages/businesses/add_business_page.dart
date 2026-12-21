@@ -40,83 +40,87 @@ class AddBusinessPage extends StatelessWidget {
           }
         },
         builder: (context, state) {
-          return ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              TextField(
-                controller: nameC,
-                decoration: const InputDecoration(labelText: "Name Bussines"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: slugC,
-                decoration: const InputDecoration(labelText: "Slug"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: descriptionC,
-                decoration: const InputDecoration(labelText: "Deskription"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: phoneC,
-                decoration: const InputDecoration(labelText: "Phone numbers"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: emailC,
-                decoration: const InputDecoration(labelText: "Email"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: addressC,
-                decoration: const InputDecoration(labelText: "address"),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: cityC,
-                decoration: const InputDecoration(labelText: "city"),
-              ),            
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: state is BusinessStateLoading
-                    ? null
-                    : () {
-                        final business = Business(
-                          id: 0,
-                          ownerId: 0,
-                          name: nameC.text.trim(),
-                          slug: slugC.text.trim(),
-                          description: descriptionC.text.trim().isEmpty
-                              ? null
-                              : descriptionC.text.trim(),
-                          phone: phoneC.text.trim().isEmpty
-                              ? null
-                              : phoneC.text.trim(),
-                          email: emailC.text.trim().isEmpty
-                              ? null
-                              : emailC.text.trim(),
-                          address: addressC.text.trim().isEmpty
-                              ? null
-                              : addressC.text.trim(),
-                          city: cityC.text.trim().isEmpty
-                              ? null
-                              : cityC.text.trim(),
-                          timezone: 'Asia/Jakarta',
-                          confirmationMode: 'automatic',
-                          status: 'active',
-                          createdAt: '',
-                          updatedAt: ''
-                        );
-                        context.read<BusinessBloc>().add(
-                          BusinessEventSave(business),
-                        );
-                      },
-                child: state is BusinessStateLoading
-                    ? const CircularProgressIndicator()
-                    : const Text("Simpan"),
-              ),
-            ],
+          return Card(
+            margin: EdgeInsets.all(10),
+            color: Colors.white,
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                TextField(
+                  controller: nameC,
+                  decoration: const InputDecoration(labelText: "Name Bussines"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: slugC,
+                  decoration: const InputDecoration(labelText: "Slug"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: descriptionC,
+                  decoration: const InputDecoration(labelText: "Deskription"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: phoneC,
+                  decoration: const InputDecoration(labelText: "Phone numbers"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: emailC,
+                  decoration: const InputDecoration(labelText: "Email"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: addressC,
+                  decoration: const InputDecoration(labelText: "address"),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: cityC,
+                  decoration: const InputDecoration(labelText: "city"),
+                ),            
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: state is BusinessStateLoading
+                      ? null
+                      : () {
+                          final business = Business(
+                            id: 0,
+                            ownerId: 0,
+                            name: nameC.text.trim(),
+                            slug: slugC.text.trim(),
+                            description: descriptionC.text.trim().isEmpty
+                                ? null
+                                : descriptionC.text.trim(),
+                            phone: phoneC.text.trim().isEmpty
+                                ? null
+                                : phoneC.text.trim(),
+                            email: emailC.text.trim().isEmpty
+                                ? null
+                                : emailC.text.trim(),
+                            address: addressC.text.trim().isEmpty
+                                ? null
+                                : addressC.text.trim(),
+                            city: cityC.text.trim().isEmpty
+                                ? null
+                                : cityC.text.trim(),
+                            timezone: 'Asia/Jakarta',
+                            confirmationMode: 'automatic',
+                            status: 'active',
+                            createdAt: '',
+                            updatedAt: ''
+                          );
+                          context.read<BusinessBloc>().add(
+                            BusinessEventSave(business),
+                          );
+                        },
+                  child: state is BusinessStateLoading
+                      ? const CircularProgressIndicator()
+                      : const Text("Simpan"),
+                ),
+              ],
+            ),
           );
         },
       ),

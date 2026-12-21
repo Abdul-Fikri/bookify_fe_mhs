@@ -173,7 +173,7 @@ class BusinessesPage extends StatelessWidget {
                     ],
                   );
                 }
-                return const Center(child: Text("Silakan muat data bisnis."));
+                return const Center(child: Text("Silakan refresh halaman ini"));
               },
             ),
           ),

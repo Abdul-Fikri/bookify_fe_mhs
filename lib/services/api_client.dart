@@ -46,12 +46,12 @@ class ApiClient {
     }
 
     if (kIsWeb) {
-      return 'https://him-vbulletin-advert-visiting.trycloudflare.com/api/docs';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'https://him-vbulletin-advert-visiting.trycloudflare.com/api/docs';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
-    return 'https://him-vbulletin-advert-visiting.trycloudflare.com/api/docs';
+    return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
   }
 
   static Dio _createDio() {
