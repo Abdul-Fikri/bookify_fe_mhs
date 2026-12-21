@@ -47,6 +47,23 @@ class LayananBloc extends Bloc<LayananEvent, LayananState> {
       }
     });
 
+    on<LayananEventUpdate>((event, emit) async {
+      try {
+        emit(LayananStateLoading());
+
+        final result = await _service.updateLayanan(
+          event.businessId,
+          event.layanan,
+        );
+
+        emit(LayananStateUpdated(result));
+      } on ApiException catch (e) {
+        emit(LayananStateError(e.message));
+      } catch (e) {
+        emit(LayananStateError(e.toString()));
+      }
+    });
+
     on<LayananEventDelete>((event, emit) async {
       try {
         emit(LayananStateLoading());

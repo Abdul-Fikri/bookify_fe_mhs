@@ -130,6 +130,38 @@ class LayananService {
     }
   }
 
+  Future<Layanan> updateLayanan(int businessId, Layanan layanan) async {
+    try {
+      final response = await _client.dio.put<dynamic>(
+        '/businesses/$businessId/services/${layanan.id}',
+        data: layanan.toJson(),
+      );
+
+      final raw = response.data;
+
+      if (raw is Map<String, dynamic>) {
+        final nested = raw['data'];
+
+        if (nested is Map<String, dynamic>) {
+          return Layanan.fromJson(nested);
+        }
+
+        return Layanan.fromJson(raw);
+      }
+
+      throw const FormatException(
+        'Format respons update layanan tidak didukung.',
+      );
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      final body = e.response?.data;
+
+      throw ApiException(
+        '${_client.extractErrorMessage(e)} (HTTP ${status ?? '-'}): $body',
+      );
+    }
+  }
+
   Future<void> deleteLayanan(int businessId, String serviceId) async {
     try {
       await _client.dio.delete<dynamic>(

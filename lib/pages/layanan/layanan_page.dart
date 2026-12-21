@@ -140,6 +140,20 @@ class LayananPage extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(layanan.status),
+
+                                    // Tombol Edit
+                                    IconButton(
+                                      tooltip: 'Edit Layanan',
+                                      icon: const Icon(Icons.edit),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.editservices,
+                                          extra: layanan,
+                                        );
+                                      },
+                                    ),
+
+                                    // Tombol Hapus
                                     IconButton(
                                       tooltip: 'Hapus layanan',
                                       icon: const Icon(

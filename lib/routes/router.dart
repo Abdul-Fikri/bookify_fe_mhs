@@ -1,3 +1,5 @@
+import 'package:bookify_fe_mhs/models/layanan.dart';
+import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../pages/bookings/bookings_page.dart';
@@ -68,6 +70,14 @@ final router = GoRouter(
               path: 'add',
               name: Routes.addservices,
               builder: (context, state) => const AddLayananPage(),
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editservices,
+              builder: (context, state) {
+                final layanan = state.extra as Layanan;
+                return EditLayananPage(layanan: layanan);
+              },
             ),
           ],
         ),
