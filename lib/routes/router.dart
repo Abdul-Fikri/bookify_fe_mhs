@@ -14,7 +14,7 @@ import '../pages/auth/register.dart';
 import '../pages/auth/reset_password.dart';
 import '../pages/reviews/reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
-import '../pages/services/services_page.dart';
+import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
 
 export 'package:go_router/go_router.dart';
@@ -89,6 +89,13 @@ final router = GoRouter(
           path: 'bookings',
           name: Routes.bookings,
           builder: (context, state) => const BookingsPage(),
+          routes: [
+            GoRoute(
+              path: 'tambah',
+              name: Routes.bookingAdd,
+              builder: (context, state) => const AddBookingPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: 'reviews',

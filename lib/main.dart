@@ -21,8 +21,8 @@ class MyApp extends StatelessWidget {
         BlocProvider<BusinessBloc>(
           create: (context) => BusinessBloc(),
         ),
-        BlocProvider<ServiceBloc>(
-          create: (context) => ServiceBloc(),
+        BlocProvider<LayananBloc>(
+          create: (context) => LayananBloc(),
         ),
         BlocProvider<ScheduleBloc>(
           create: (context) => ScheduleBloc(),
