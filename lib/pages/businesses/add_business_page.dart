@@ -79,7 +79,7 @@ class AddBusinessPage extends StatelessWidget {
                 TextField(
                   controller: cityC,
                   decoration: const InputDecoration(labelText: "city"),
-                ),            
+                ),
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: state is BusinessStateLoading
