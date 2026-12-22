@@ -47,12 +47,12 @@ class ApiClient {
 
     const port = String.fromEnvironment('API_PORT', defaultValue: '8010');
     if (kIsWeb) {
-      return 'http://192.168.10.147:$port/api/v1';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://192.168.10.147:$port/api/v1';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
-    return 'http://192.168.10.147:$port/api/v1';
+    return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
   }
 
   static Dio _createDio() {
