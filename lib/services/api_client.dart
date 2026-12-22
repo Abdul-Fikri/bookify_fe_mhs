@@ -45,7 +45,6 @@ class ApiClient {
       return customUrl;
     }
 
-    const port = String.fromEnvironment('API_PORT', defaultValue: '8010');
     if (kIsWeb) {
       return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }

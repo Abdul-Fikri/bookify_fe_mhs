@@ -10,8 +10,8 @@ part 'business_state.dart';
 
 class BusinessBloc extends Bloc<BusinessEvent, BusinessState> {
   BusinessBloc({BusinessService? service})
-      : _service = service ?? BusinessService(),
-        super(BusinessStateInitial()) {
+    : _service = service ?? BusinessService(),
+      super(BusinessStateInitial()) {
     on<BusinessEventLoad>((event, emit) async {
       try {
         emit(BusinessStateLoading());
@@ -30,16 +30,44 @@ class BusinessBloc extends Bloc<BusinessEvent, BusinessState> {
     });
 
     on<BusinessEventSave>(((event, emit) async {
-      try{
-      emit(BusinessStateLoading());
-      await _service.postBusiness(event.business);
-      emit(BusinessStateSaved('Data di updated'));
-      }on ApiException catch (e) {
+      try {
+        emit(BusinessStateLoading());
+        await _service.postBusiness(event.business);
+        emit(BusinessStateSaved('Data saved'));
+      } on ApiException catch (e) {
         emit(BusinessStateError(e.message));
       } catch (e) {
         emit(BusinessStateError(e.toString()));
       }
+    }));
 
+    on<BusinessEventUpdate>(((event, emit) async {
+      try {
+        emit(BusinessStateLoading());
+        final result = await _service.updateBusiness(
+          business: event.business,
+          id: event.business.id.toString(),
+        );
+        emit(BusinessStateUpdated(result));
+      } on ApiException catch (e) {
+        emit(BusinessStateError(e.message));
+      } catch (e) {
+        emit(BusinessStateError(e.toString()));
+      }
+    }));
+
+    on<BusinessEventDelete>(((event, emit) async {
+      try {
+        emit(BusinessStateLoading());
+        final result = await _service.deleteBusiness(
+          id: event.id.toString(),
+        );
+        emit(BusinessStateDeleted(result));
+      } on ApiException catch (e) {
+        emit(BusinessStateError(e.message));
+      } catch (e) {
+        emit(BusinessStateError(e.toString()));
+      }
     }));
   }
 

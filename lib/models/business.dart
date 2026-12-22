@@ -1,7 +1,10 @@
+import 'package:bookify_fe_mhs/models/owner.dart';
+
 class Business {
   const Business({
     required this.id,
     required this.ownerId,
+    this.owner,
     required this.name,
     required this.slug,
     this.description,
@@ -18,6 +21,7 @@ class Business {
 
   final int id;
   final int ownerId;
+  final Owner? owner;
   final String name;
   final String slug;
   final String? description;
@@ -35,6 +39,9 @@ class Business {
     return Business(
       id: (json['id'] as num).toInt(),
       ownerId: (json['owner_id'] as num).toInt(),
+      owner: json['owner'] is Map<String, dynamic>
+    ? Owner.fromJson(json['owner'] as Map<String, dynamic>)
+    : null,
       name: json['name']?.toString() ?? '',
       slug: json['slug']?.toString() ?? '',
       description: json['description']?.toString(),
