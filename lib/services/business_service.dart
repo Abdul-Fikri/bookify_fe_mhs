@@ -24,14 +24,26 @@ class BusinessService {
           extra: {'q': q, 'city': city},
         ),
       );
+      print(response.data);
       return PaginatedResponse.fromJson(response.data!, Business.fromJson);
     } on DioException catch (e) {
       throw ApiException(_client.extractErrorMessage(e));
     }
   }
 
+  Future<Business> getBusinessDetail(int id) async {
+    try {
+      final response = await _client.dio.get<Map<String, dynamic>>(
+        '/businesses/$id',
+      );
+      return Business.fromJson(response.data ?? const {});
+    } on DioException catch (e) {
+      throw ApiException(_client.extractErrorMessage(e));
+    }
+  }
+
   Future<Business> postBusiness(Business business) async {
-    try{
+    try {
       final response = await _client.dio.post<Map<String, dynamic>>(
         '/businesses',
         data: business.toJson(),
@@ -42,15 +54,29 @@ class BusinessService {
     }
   }
 
-  // Future<Business> updateBusiness({required String id}) async {
-  //   try{
-  //     final response = await _client.dio.post<Map<String, dynamic>>(
-  //       '/businesses',
-  //       data: business.toJson(),
-  //     );
-  //     return Business.fromJson(response.data ?? const {});
-  //   } on DioException catch (e) {
-  //     throw ApiException(_client.extractErrorMessage(e));
-  //   }
-  // }
+  Future<Business> updateBusiness({
+    required Business business,
+    required String id,
+  }) async {
+    try {
+      final response = await _client.dio.put<Map<String, dynamic>>(
+        '/businesses/$id',
+        data: business.toJson(),
+      );
+      return Business.fromJson(response.data ?? const {});
+    } on DioException catch (e) {
+      throw ApiException(_client.extractErrorMessage(e));
+    }
+  }
+
+  Future<String> deleteBusiness({required String id}) async {
+    try {
+      final response = await _client.dio.delete<Map<String, dynamic>>(
+        '/businesses/$id',
+      );
+      return response.data?['message']?.toString() ?? 'delete data success';
+    } on DioException catch (e) {
+      throw ApiException(_client.extractErrorMessage(e));
+    }
+  }
 }
