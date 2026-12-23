@@ -1,4 +1,8 @@
+import 'package:bookify_fe_mhs/models/business.dart';
 import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
+import 'package:bookify_fe_mhs/pages/reviews/add_review_page.dart';
 import 'package:bookify_fe_mhs/pages/reviews/business_review_page.dart';
 import 'package:go_router/go_router.dart';
 
@@ -62,7 +66,33 @@ final router = GoRouter(
             GoRoute(
               path: 'businessReview',
               name: Routes.businessReview,
-              builder: (contect, state) => const BusinessReviewsPage(),
+              builder: (contect, state) => BusinessReviewsPage(),
+            ),
+            GoRoute(
+              path: 'add',
+              name: Routes.addBusiness,
+              builder: (context, state) => AddBusinessPage(),
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return EditBusinessPage(business: business);
+              },
+            ),
+            GoRoute(
+              path: '/businesses/:id/reviews/add',
+              name: Routes.addReview,
+              builder: (context, state) {
+                final businessId = int.parse(state.pathParameters['id']!);
+                final businessName =
+                    state.extra as String? ?? 'Bisnis #$businessId';
+                return AddReviewPage(
+                  businessId: businessId,
+                  businessName: businessName,
+                );
+              },
             ),
           ],
         ),

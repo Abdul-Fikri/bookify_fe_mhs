@@ -1,4 +1,5 @@
 import 'package:bookify_fe_mhs/bloc/bloc.dart';
+import 'package:bookify_fe_mhs/pages/reviews/edit_my_review_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ReviewsPage extends StatelessWidget {
@@ -17,7 +18,6 @@ class ReviewsPage extends StatelessWidget {
       appBar: AppBar(title: const Text('Review Saya')),
       body: Column(
         children: [
-          
           Expanded(
             child: BlocConsumer<ReviewBloc, ReviewState>(
               listener: (context, state) {
@@ -27,6 +27,16 @@ class ReviewsPage extends StatelessWidget {
                       content: Text(state.message),
                       duration: const Duration(seconds: 2),
                     ),
+                  );
+                } else if (state is ReviewStateDeleted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(state.message),
+                      duration: const Duration(seconds: 2),
+                    ),
+                  );
+                  context.read<ReviewBloc>().add(
+                    MyReviewEventLoad(q: searchC.text.trim()),
                   );
                 }
               },
@@ -80,8 +90,64 @@ class ReviewsPage extends StatelessWidget {
                                   ),
                                   SizedBox(width: 16),
                                   IconButton(
-                                    onPressed: () {},
-                                    icon: Icon(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => EditReviewPage(
+                                            reviewId: review.id,
+                                            businessId: review.businessId,
+                                            businessName:
+                                                review.businessName ??
+                                                'Bisnis #${review.businessId}',
+                                            initialRating: review.rating,
+                                            initialComment: review.comment,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    icon: const Icon(
+                                      Icons.edit,
+                                      color: Colors.blue,
+                                    ),
+                                  ),
+
+                                  SizedBox(width: 16),
+                                  IconButton(
+                                    onPressed: () {
+                                      showDialog(
+                                        context: context,
+                                        builder: (dialogContext) => AlertDialog(
+                                          title: const Text('Hapus Review?'),
+                                          content: const Text(
+                                            'Review yang dihapus tidak bisa dikembalikan.',
+                                          ),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () =>
+                                                  Navigator.pop(dialogContext),
+                                              child: const Text('Batal'),
+                                            ),
+                                            TextButton(
+                                              onPressed: () {
+                                                Navigator.pop(dialogContext);
+                                                context.read<ReviewBloc>().add(
+                                                  ReviewEventDelete(review.id),
+                                                );
+                                              },
+                                              child: const Text(
+                                                'Hapus',
+                                                style: TextStyle(
+                                                  color: Colors.red,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    },
+
+                                    icon: const Icon(
                                       Icons.delete_forever,
                                       color: Colors.red,
                                     ),
@@ -90,7 +156,7 @@ class ReviewsPage extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                "${review.id} --- ${review.businessCity ?? '-'} • ${review.createdAt.length >= 10 ? review.createdAt.substring(0, 10) : review.createdAt}",
+                                "${review.businessCity ?? '-'} • ${review.createdAt.length >= 10 ? review.createdAt.substring(0, 10) : review.createdAt}",
                                 style: TextStyle(
                                   color: Colors.grey.shade600,
                                   fontSize: 12,

@@ -17,6 +17,14 @@ class BusinessesPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text("BUSINESSES (MHS 1)")),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          context.pushNamed(Routes.addBusiness);
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('+ Business'),
+      ),
+
       body: Column(
         children: [
           Padding(
@@ -94,19 +102,33 @@ class BusinessesPage extends StatelessWidget {
                               ),
                               child: ListTile(
                                 title: Text(biz.name),
-                                subtitle: Text(biz.city ?? '-'),
+                                subtitle: Text(
+                                  '${biz.city ?? '-'} • Owner: ${biz.owner?.name ?? '-'}',
+                                ),
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(biz.status),
+                                    const SizedBox(width: 8),
                                     IconButton(
-                                      onPressed: () => context.goNamed(
-                                        Routes.businessReview,
-                                      ),
-                                      icon: Icon(
-                                        Icons.reviews,
-                                        color: Colors.blue,
-                                      ),
+                                      icon: const Icon(Icons.edit),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.editBusiness,
+                                          extra: biz,
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete),
+                                      onPressed: () {
+                                        context.read<BusinessBloc>().add(
+                                          BusinessEventDelete(
+                                            biz.id.toString(),
+                                          ),
+                                        );
+                                      },
                                     ),
                                   ],
                                 ),
@@ -155,7 +177,7 @@ class BusinessesPage extends StatelessWidget {
                     ],
                   );
                 }
-                return const Center(child: Text("Silakan muat data bisnis."));
+                return const Center(child: Text("Silakan refresh halaman ini"));
               },
             ),
           ),
