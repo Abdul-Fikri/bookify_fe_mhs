@@ -10,6 +10,7 @@ abstract class Routes {
   static const schedules = 'schedules';
   static const addSchedule = 'addSchedule';
   static const bookings = 'bookings';
+  static const notifications = 'notifications';
   static const addBusiness = 'addBusiness';
   static const editBusiness = 'editBusiness';
   static const detailBusiness = 'detailBusiness';
@@ -21,4 +22,8 @@ abstract class Routes {
   static const resetPassword = 'resetPassword';
   // Route Booking
   static const bookingAdd = 'bookingAdd';
+  static const bookingDetail = 'bookingDetail';
+  static const bookingEdit = 'bookingEdit';
+  static const ownerBookings = 'ownerBookings';
+  static const ownerBookingDetail = 'ownerBookingDetail';
 }
