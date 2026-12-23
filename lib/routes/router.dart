@@ -1,7 +1,10 @@
 import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
 import 'package:bookify_fe_mhs/pages/schedules/add_schedule_page.dart';
+import 'package:bookify_fe_mhs/models/layanan.dart';
+import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
 import 'package:bookify_fe_mhs/models/business.dart';
 import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/detail_business_page.dart';
 import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,6 +21,7 @@ import '../pages/reviews/reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
 import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
+import '../pages/layanan/add_layanan_page.dart';
 
 export 'package:go_router/go_router.dart';
 
@@ -75,13 +79,38 @@ final router = GoRouter(
                 return EditBusinessPage(business: business);
               },
             ),
+            GoRoute(
+              path: 'detail',
+              name: Routes.detailBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return DetailBusinessPage(business: business);
+              },
+            ),
           ],
         ),
+
         GoRoute(
           path: 'services',
           name: Routes.services,
-          builder: (context, state) => const ServicesPage(),
+          builder: (context, state) => LayananPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addservices,
+              builder: (context, state) => const AddLayananPage(),
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editservices,
+              builder: (context, state) {
+                final layanan = state.extra as Layanan;
+                return EditLayananPage(layanan: layanan);
+              },
+            ),
+          ],
         ),
+
         GoRoute(
           path: 'schedules',
           name: Routes.schedules,

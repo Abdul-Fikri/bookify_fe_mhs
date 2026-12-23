@@ -12,6 +12,13 @@ class BusinessStateLoaded extends BusinessState {
   final PaginatedResponse<Business> result;
 }
 
+class BusinessStateLoadDetail extends BusinessState {
+  final Business business;
+
+  BusinessStateLoadDetail(this.business);
+
+}
+
 class BusinessStateSaved extends BusinessState {
   final String message;
 
