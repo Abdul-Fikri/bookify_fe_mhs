@@ -7,3 +7,5 @@ export './notification/notification_bloc.dart';
 export './review/review_bloc.dart';
 export './schedule/schedule_bloc.dart';
 export 'layanan/layanan_bloc.dart';
+export 'schedule/business_hours/business_hours_bloc.dart';
+export 'schedule/availability/availability_bloc.dart';

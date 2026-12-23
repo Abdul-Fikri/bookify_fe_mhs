@@ -145,13 +145,22 @@ final router = GoRouter(
         GoRoute(
           path: 'schedules',
           name: Routes.schedules,
-          builder: (context, state) => const SchedulesPage(),
+          builder: (context, state) {
+            final extra = state.extra;
+            final id = extra is Business
+                ? extra.id
+                : extra is int
+                ? extra
+                : 18;
+            return SchedulesPage(businessId: id);
+          },
           routes: [
             GoRoute(
               path: 'add',
               name: Routes.addSchedule,
               builder: (context, state) {
-                final businessId = state.extra as int? ?? 18;
+                final extra = state.extra;
+                final businessId = extra is int ? extra : 18;
                 return AddSchedulePage(businessId: businessId);
               },
             ),
@@ -176,10 +185,12 @@ final router = GoRouter(
                   path: ':businessId/:bookingId',
                   name: Routes.ownerBookingDetail,
                   builder: (context, state) {
-                    final businessId =
-                        int.tryParse(state.pathParameters['businessId'] ?? '');
-                    final bookingId =
-                        int.tryParse(state.pathParameters['bookingId'] ?? '');
+                    final businessId = int.tryParse(
+                      state.pathParameters['businessId'] ?? '',
+                    );
+                    final bookingId = int.tryParse(
+                      state.pathParameters['bookingId'] ?? '',
+                    );
                     if (businessId == null || bookingId == null) {
                       return const ErrorPage();
                     }

@@ -36,6 +36,12 @@ class MyApp extends StatelessWidget {
         BlocProvider<ReviewBloc>(
           create: (context) => ReviewBloc(),
         ),
+        BlocProvider<BusinessHoursBloc>(
+          create: (context) => BusinessHoursBloc(),
+        ),
+        BlocProvider<AvailabilityBloc>(
+          create: (context) => AvailabilityBloc(),
+        ),
       ],
       
       child: MaterialApp.router(

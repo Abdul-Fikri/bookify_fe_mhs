@@ -124,7 +124,7 @@ class BusinessesPage extends StatelessWidget {
                                       onPressed: () {
                                         context.pushNamed(
                                           Routes.schedules,
-                                          extra: biz,
+                                          extra: biz.id,
                                         );
                                       },
                                     ),
