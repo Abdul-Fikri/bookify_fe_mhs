@@ -1,3 +1,5 @@
+import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
+import 'package:bookify_fe_mhs/pages/schedules/add_schedule_page.dart';
 import 'package:bookify_fe_mhs/models/layanan.dart';
 import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
 import 'package:bookify_fe_mhs/models/business.dart';
@@ -113,6 +115,16 @@ final router = GoRouter(
           path: 'schedules',
           name: Routes.schedules,
           builder: (context, state) => const SchedulesPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addSchedule,
+              builder: (context, state) {
+                final businessId = state.extra as int? ?? 18;
+                return AddSchedulePage(businessId: businessId);
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: 'bookings',
