@@ -30,6 +30,9 @@ class MyApp extends StatelessWidget {
         BlocProvider<BookingBloc>(
           create: (context) => BookingBloc(),
         ),
+        BlocProvider<NotificationBloc>(
+          create: (context) => NotificationBloc(),
+        ),
         BlocProvider<ReviewBloc>(
           create: (context) => ReviewBloc(),
         ),

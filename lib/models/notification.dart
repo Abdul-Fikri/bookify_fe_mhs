@@ -2,7 +2,7 @@ class Notification {
   int? id;
   int? userId;
   String? type;
-  String? tittle;
+  String? title;
   String? message;
   String? data;
   DateTime? readAt;
@@ -13,7 +13,7 @@ class Notification {
     this.id,
     this.userId,
     this.type,
-    this.tittle,
+    this.title,
     this.message,
     this.data,
     this.readAt,
@@ -21,11 +21,14 @@ class Notification {
     this.updatedAt,
   });
 
+  // Sudah dibaca jika readAt ada isinya (tidak null)
+  bool get isRead => readAt != null;
+
   factory Notification.fromJson(Map<String, dynamic> json) => Notification(
     id: num.tryParse('${json['id']}')?.toInt(),
     userId: num.tryParse('${json['user_id']}')?.toInt(),
     type: json['type']?.toString(),
-    tittle: json['tittle']?.toString(),
+    title: json['title']?.toString() ?? json['tittle']?.toString(),
     message: json['message']?.toString(),
     data: json['data']?.toString(),
     readAt: DateTime.tryParse(json['read_at'] as String? ?? ''),
@@ -36,7 +39,7 @@ class Notification {
   Map<String, dynamic> toJson() => {
     'user_id': userId,
     'type': type,
-    'tittle': tittle,
+    'title': title,
     'message': message,
     'data': data,
   };

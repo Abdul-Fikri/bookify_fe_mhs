@@ -58,7 +58,17 @@ class HomePage extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text("HOME"), centerTitle: true),
+        appBar: AppBar(
+          title: const Text("HOME"),
+          centerTitle: true,
+          actions: [
+            IconButton(
+              tooltip: 'Notifikasi',
+              onPressed: () => context.goNamed(Routes.notifications),
+              icon: const Icon(Icons.notifications_outlined),
+            ),
+          ],
+        ),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
