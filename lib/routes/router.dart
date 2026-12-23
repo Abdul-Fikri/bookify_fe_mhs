@@ -1,4 +1,3 @@
-import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
 import 'package:bookify_fe_mhs/pages/schedules/add_schedule_page.dart';
 import 'package:bookify_fe_mhs/models/layanan.dart';
 import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
@@ -8,7 +7,13 @@ import 'package:bookify_fe_mhs/pages/businesses/detail_business_page.dart';
 import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
 import 'package:go_router/go_router.dart';
 
+import '../models/booking.dart';
+import '../pages/bookings/add_booking_page.dart';
 import '../pages/bookings/bookings_page.dart';
+import '../pages/bookings/edit_booking_page.dart';
+import '../pages/bookings/owner_bookings_page.dart';
+import '../pages/bookings/show_booking_page.dart';
+import '../pages/bookings/show_owner_booking_page.dart';
 import '../pages/businesses/businesses_page.dart';
 import '../pages/error.dart';
 import '../pages/auth/forgot_password.dart';
@@ -20,6 +25,7 @@ import '../pages/auth/reset_password.dart';
 import '../pages/reviews/reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
 import '../pages/layanan/layanan_page.dart';
+import '../pages/notifications/notifications_page.dart';
 import '../services/auth_service.dart';
 import '../pages/layanan/add_layanan_page.dart';
 
@@ -136,12 +142,68 @@ final router = GoRouter(
               name: Routes.bookingAdd,
               builder: (context, state) => const AddBookingPage(),
             ),
+            GoRoute(
+              path: 'owner',
+              name: Routes.ownerBookings,
+              builder: (context, state) => const OwnerBookingsPage(),
+              routes: [
+                GoRoute(
+                  path: ':businessId/:bookingId',
+                  name: Routes.ownerBookingDetail,
+                  builder: (context, state) {
+                    final businessId =
+                        int.tryParse(state.pathParameters['businessId'] ?? '');
+                    final bookingId =
+                        int.tryParse(state.pathParameters['bookingId'] ?? '');
+                    if (businessId == null || bookingId == null) {
+                      return const ErrorPage();
+                    }
+                    final item = state.extra is Booking
+                        ? state.extra as Booking
+                        : null;
+                    return ShowOwnerBookingPage(
+                      businessId: businessId,
+                      bookingId: bookingId,
+                      initialItem: item,
+                    );
+                  },
+                ),
+              ],
+            ),
+            GoRoute(
+              path: ':id',
+              name: Routes.bookingDetail,
+              builder: (context, state) {
+                final id = int.tryParse(state.pathParameters['id'] ?? '');
+                if (id == null) return const ErrorPage();
+                final item = state.extra is Booking
+                    ? state.extra as Booking
+                    : null;
+                return ShowBookingPage(bookingId: id, initialItem: item);
+              },
+              routes: [
+                GoRoute(
+                  path: 'edit',
+                  name: Routes.bookingEdit,
+                  builder: (context, state) {
+                    final item = state.extra;
+                    if (item is! Booking) return const ErrorPage();
+                    return EditBookingPage(item: item);
+                  },
+                ),
+              ],
+            ),
           ],
         ),
         GoRoute(
           path: 'reviews',
           name: Routes.reviews,
           builder: (context, state) => const ReviewsPage(),
+        ),
+        GoRoute(
+          path: 'notifications',
+          name: Routes.notifications,
+          builder: (context, state) => const NotificationsPage(),
         ),
       ],
     ),
