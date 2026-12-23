@@ -5,6 +5,8 @@ abstract class Routes {
   static const profile = 'profile';
   static const businesses = 'businesses';
   static const services = 'services';
+  static const addservices = 'addservices';
+  static const editservices = 'editservices';
   static const schedules = 'schedules';
   static const bookings = 'bookings';
   static const addBusiness = 'addBusiness';
