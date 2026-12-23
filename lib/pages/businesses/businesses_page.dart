@@ -119,6 +119,15 @@ class BusinessesPage extends StatelessWidget {
                                         );
                                       },
                                     ),
+                                    IconButton(
+                                      icon: const Icon(Icons.schedule_outlined),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.schedules,
+                                          extra: biz,
+                                        );
+                                      },
+                                    ),
                                     const SizedBox(width: 8),
                                     IconButton(
                                       icon: const Icon(Icons.edit),
