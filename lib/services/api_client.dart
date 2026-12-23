@@ -46,12 +46,12 @@ class ApiClient {
     }
 
     if (kIsWeb) {
-      return 'http://192.168.10.147:8010/api/v1';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://192.168.10.147:8010/api/v1';
+      return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
     }
-    return 'http://192.168.10.147:8010/api/v1';
+    return 'https://finishing-quality-fig-proper.trycloudflare.com/api/v1';
   }
 
   static Dio _createDio() {

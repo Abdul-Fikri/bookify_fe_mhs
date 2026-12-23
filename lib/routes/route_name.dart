@@ -9,10 +9,15 @@ abstract class Routes {
   static const editservices = 'editservices';
   static const schedules = 'schedules';
   static const bookings = 'bookings';
+  static const addBusiness = 'addBusiness';
+  static const editBusiness = 'editBusiness';
+  static const detailBusiness = 'detailBusiness';
   static const reviews = 'reviews';
   static const error = 'error';
   static const login = 'login';
   static const register = 'register';
   static const forgotPassword = 'forgotPassword';
   static const resetPassword = 'resetPassword';
+  // Route Booking
+  static const bookingAdd = 'bookingAdd';
 }

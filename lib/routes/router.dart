@@ -1,5 +1,9 @@
 import 'package:bookify_fe_mhs/models/layanan.dart';
 import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
+import 'package:bookify_fe_mhs/models/business.dart';
+import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/detail_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../pages/bookings/bookings_page.dart';
@@ -59,6 +63,29 @@ final router = GoRouter(
           path: 'businesses',
           name: Routes.businesses,
           builder: (context, state) => BusinessesPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addBusiness,
+              builder: (context, state) => AddBusinessPage(),
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return EditBusinessPage(business: business);
+              },
+            ),
+            GoRoute(
+              path: 'detail',
+              name: Routes.detailBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return DetailBusinessPage(business: business);
+              },
+            ),
+          ],
         ),
 
         GoRoute(
@@ -91,6 +118,13 @@ final router = GoRouter(
           path: 'bookings',
           name: Routes.bookings,
           builder: (context, state) => const BookingsPage(),
+          routes: [
+            GoRoute(
+              path: 'tambah',
+              name: Routes.bookingAdd,
+              builder: (context, state) => const AddBookingPage(),
+            ),
+          ],
         ),
         GoRoute(
           path: 'reviews',
