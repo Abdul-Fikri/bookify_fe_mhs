@@ -25,13 +25,13 @@ class BusinessStateSaved extends BusinessState {
   BusinessStateSaved(this.message);
 }
 
-class BusinessStateUpdated extends BusinessState{
+class BusinessStateUpdated extends BusinessState {
   final Business business;
 
   BusinessStateUpdated(this.business);
-} 
+}
 
-class BusinessStateDeleted extends BusinessState{
+class BusinessStateDeleted extends BusinessState {
   final String message;
 
   BusinessStateDeleted(this.message);

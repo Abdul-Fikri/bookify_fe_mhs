@@ -9,11 +9,37 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final menus = [
-      (title: "Businesses (Mhs 1)", icon: Icons.storefront, route: Routes.businesses),
-      (title: "Services (Mhs 2)", icon: Icons.design_services, route: Routes.services),
-      (title: "Schedules (Mhs 3)", icon: Icons.schedule, route: Routes.schedules),
-      (title: "Bookings (Mhs 4)", icon: Icons.calendar_month, route: Routes.bookings),
-      (title: "Reviews (Mhs 5)", icon: Icons.rate_review, route: Routes.reviews),
+      (
+        title: "Businesses (Mhs 1)",
+        icon: Icons.storefront,
+        route: Routes.businesses,
+      ),
+      (
+        title: "Services (Mhs 2)",
+        icon: Icons.design_services,
+        route: Routes.services,
+      ),
+      (
+        title: "Schedules (Mhs 3)",
+        icon: Icons.schedule,
+        route: Routes.schedules,
+      ),
+      (
+        title: "Bookings (Mhs 4)",
+        icon: Icons.calendar_month,
+        route: Routes.bookings,
+      ),
+      (
+        title: "My Review",
+        icon: Icons.rate_review,
+        route: Routes.reviews,
+      ),
+      (
+        title: "Business Review",
+        icon: Icons.rate_review,
+        route: Routes.businessReview,
+      ),
+
       (title: "Profile", icon: Icons.person, route: Routes.profile),
     ];
 
@@ -70,10 +96,7 @@ class HomePage extends StatelessWidget {
                         children: [
                           Icon(item.icon, size: 36),
                           const SizedBox(height: 10),
-                          Text(
-                            item.title,
-                            textAlign: TextAlign.center,
-                          ),
+                          Text(item.title, textAlign: TextAlign.center),
                         ],
                       ),
                     ),

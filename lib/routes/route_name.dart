@@ -22,6 +22,11 @@ abstract class Routes {
   static const resetPassword = 'resetPassword';
   // Route Booking
   static const bookingAdd = 'bookingAdd';
+
+  // Route Reviews
+
+  static const businessReview = 'businessReview';
+  static const addReview = 'add-review';
   static const bookingDetail = 'bookingDetail';
   static const bookingEdit = 'bookingEdit';
   static const ownerBookings = 'ownerBookings';

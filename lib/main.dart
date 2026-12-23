@@ -37,6 +37,7 @@ class MyApp extends StatelessWidget {
           create: (context) => ReviewBloc(),
         ),
       ],
+      
       child: MaterialApp.router(
         title: 'Bookify',
         routerConfig: router,

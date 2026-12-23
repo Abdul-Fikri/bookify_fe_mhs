@@ -6,6 +6,8 @@ class Review {
     required this.rating,
     required this.comment,
     this.userName,
+    this.businessName,
+    this.businessCity,
     this.ownerReply,
     this.ownerRepliedAt,
     required this.createdAt,
@@ -18,6 +20,8 @@ class Review {
   final int rating;
   final String comment;
   final String? userName;
+  final String? businessName;
+  final String? businessCity;
   final String? ownerReply;
   final String? ownerRepliedAt;
   final String createdAt;
@@ -31,6 +35,8 @@ class Review {
       rating: (json['rating'] as num?)?.toInt() ?? 0,
       comment: json['comment']?.toString() ?? '',
       userName: json['user']?['name']?.toString(),
+      businessName: json['business']?['name']?.toString(),
+      businessCity: json['business']?['city']?.toString(),
       ownerReply: json['owner_reply']?.toString(),
       ownerRepliedAt: json['owner_replied_at']?.toString(),
       createdAt: json['created_at']?.toString() ?? '',
