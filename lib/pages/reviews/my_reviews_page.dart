@@ -99,7 +99,7 @@ class ReviewsPage extends StatelessWidget {
                                             businessId: review.businessId,
                                             businessName:
                                                 review.businessName ??
-                                                'Bisnis #${review.businessId}',
+                                                'Bisnis #${review.businessName}',
                                             initialRating: review.rating,
                                             initialComment: review.comment,
                                           ),

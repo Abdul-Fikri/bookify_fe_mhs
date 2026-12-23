@@ -11,6 +11,12 @@ class BusinessEventLoad extends BusinessEvent {
   final String? city;
 }
 
+class BusinessEventLoadDetail extends BusinessEvent {
+  final int id;
+
+  BusinessEventLoadDetail(this.id);
+}
+
 class BusinessEventSave extends BusinessEvent {
   final Business business;
 

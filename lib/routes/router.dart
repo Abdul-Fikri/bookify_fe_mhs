@@ -1,23 +1,28 @@
 import 'package:bookify_fe_mhs/models/business.dart';
+import 'package:bookify_fe_mhs/models/layanan.dart';
 import 'package:bookify_fe_mhs/pages/bookings/add_kategori_page.dart';
 import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/detail_business_page.dart';
 import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
+import 'package:bookify_fe_mhs/pages/layanan/edit_layanan_page.dart';
 import 'package:bookify_fe_mhs/pages/reviews/add_review_page.dart';
 import 'package:bookify_fe_mhs/pages/reviews/business_review_page.dart';
+import 'package:bookify_fe_mhs/pages/schedules/add_schedule_page.dart';
 import 'package:go_router/go_router.dart';
 
-import '../pages/bookings/bookings_page.dart';
-import '../pages/businesses/businesses_page.dart';
-import '../pages/error.dart';
 import '../pages/auth/forgot_password.dart';
-import '../pages/home.dart';
 import '../pages/auth/login.dart';
 import '../pages/auth/profile.dart';
 import '../pages/auth/register.dart';
 import '../pages/auth/reset_password.dart';
+import '../pages/bookings/bookings_page.dart';
+import '../pages/businesses/businesses_page.dart';
+import '../pages/error.dart';
+import '../pages/home.dart';
+import '../pages/layanan/add_layanan_page.dart';
+import '../pages/layanan/layanan_page.dart';
 import '../pages/reviews/my_reviews_page.dart';
 import '../pages/schedules/schedules_page.dart';
-import '../pages/layanan/layanan_page.dart';
 import '../services/auth_service.dart';
 
 export 'package:go_router/go_router.dart';
@@ -66,7 +71,7 @@ final router = GoRouter(
             GoRoute(
               path: 'businessReview',
               name: Routes.businessReview,
-              builder: (contect, state) => BusinessReviewsPage(),
+              builder: (context, state) => BusinessReviewsPage(),
             ),
             GoRoute(
               path: 'add',
@@ -82,7 +87,7 @@ final router = GoRouter(
               },
             ),
             GoRoute(
-              path: '/businesses/:id/reviews/add',
+              path: ':id/reviews/add',
               name: Routes.addReview,
               builder: (context, state) {
                 final businessId = int.parse(state.pathParameters['id']!);
@@ -94,17 +99,50 @@ final router = GoRouter(
                 );
               },
             ),
+            GoRoute(
+              path: 'detail',
+              name: Routes.detailBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return DetailBusinessPage(business: business);
+              },
+            ),
           ],
         ),
         GoRoute(
           path: 'services',
           name: Routes.services,
-          builder: (context, state) => const ServicesPage(),
+          builder: (context, state) => LayananPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addservices,
+              builder: (context, state) => const AddLayananPage(),
+            ),
+            GoRoute(
+              path: 'edit',
+              name: Routes.editservices,
+              builder: (context, state) {
+                final layanan = state.extra as Layanan;
+                return EditLayananPage(layanan: layanan);
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: 'schedules',
           name: Routes.schedules,
           builder: (context, state) => const SchedulesPage(),
+          routes: [
+            GoRoute(
+              path: 'add',
+              name: Routes.addSchedule,
+              builder: (context, state) {
+                final businessId = state.extra as int? ?? 18;
+                return AddSchedulePage(businessId: businessId);
+              },
+            ),
+          ],
         ),
         GoRoute(
           path: 'bookings',

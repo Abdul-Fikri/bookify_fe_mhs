@@ -180,7 +180,16 @@ class BusinessReviewsPage extends StatelessWidget {
                                       children: [
                                         Text(biz.status),
                                         const SizedBox(width: 8),
-
+                                        IconButton(
+                                          icon: const Icon(Icons.info_outline),
+                                          onPressed: () {
+                                            context.pushNamed(
+                                              Routes.detailBusiness,
+                                              extra: biz,
+                                            );
+                                          },
+                                        ),
+                                        const SizedBox(width: 8),
                                         IconButton(
                                           icon: const Icon(Icons.comment),
                                           tooltip: 'Tulis Review',

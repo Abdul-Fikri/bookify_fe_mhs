@@ -30,12 +30,12 @@ class HomePage extends StatelessWidget {
         route: Routes.bookings,
       ),
       (
-        title: "Reviews (Mhs 5)",
+        title: "My Review",
         icon: Icons.rate_review,
         route: Routes.reviews,
       ),
       (
-        title: "Reviews (Mhs 5)",
+        title: "Business Review",
         icon: Icons.rate_review,
         route: Routes.businessReview,
       ),

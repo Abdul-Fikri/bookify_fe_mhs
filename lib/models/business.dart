@@ -40,8 +40,8 @@ class Business {
       id: (json['id'] as num).toInt(),
       ownerId: (json['owner_id'] as num).toInt(),
       owner: json['owner'] is Map<String, dynamic>
-          ? Owner.fromJson(json['owner'] as Map<String, dynamic>)
-          : null,
+    ? Owner.fromJson(json['owner'] as Map<String, dynamic>)
+    : null,
       name: json['name']?.toString() ?? '',
       slug: json['slug']?.toString() ?? '',
       description: json['description']?.toString(),

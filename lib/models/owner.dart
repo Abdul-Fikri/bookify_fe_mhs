@@ -27,6 +27,9 @@ class Owner {
   }
 
   Map<String, dynamic> toJson() {
-    return {'name': name, 'email': email};
+    return {
+      'name': name,
+      'email': email,
+    };
   }
 }
