@@ -5,7 +5,7 @@ import 'business_hours_tab.dart';
 import 'days_off_tab.dart';
 
 class SchedulesPage extends StatelessWidget {
-  const SchedulesPage({super.key, this.businessId = 18});
+  const SchedulesPage({super.key, required this.businessId});
 
   final int businessId;
 
