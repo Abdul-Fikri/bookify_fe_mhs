@@ -1,5 +1,6 @@
 import 'package:bookify_fe_mhs/models/business.dart';
 import 'package:bookify_fe_mhs/pages/businesses/add_business_page.dart';
+import 'package:bookify_fe_mhs/pages/businesses/detail_business_page.dart';
 import 'package:bookify_fe_mhs/pages/businesses/edit_business_page.dart';
 import 'package:go_router/go_router.dart';
 
@@ -71,6 +72,14 @@ final router = GoRouter(
               builder: (context, state) {
                 final business = state.extra as Business;
                 return EditBusinessPage(business: business);
+              },
+            ),
+            GoRoute(
+              path: 'detail',
+              name: Routes.detailBusiness,
+              builder: (context, state) {
+                final business = state.extra as Business;
+                return DetailBusinessPage(business: business);
               },
             ),
           ],

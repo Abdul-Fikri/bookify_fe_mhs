@@ -29,6 +29,18 @@ class BusinessBloc extends Bloc<BusinessEvent, BusinessState> {
       }
     });
 
+    on<BusinessEventLoadDetail>(((event, emit) async {
+      try {
+        emit(BusinessStateLoading());
+        final result = await _service.getBusinessDetail(event.id);
+        emit(BusinessStateLoadDetail(result));
+      } on ApiException catch (e) {
+        emit(BusinessStateError(e.message));
+      } catch (e) {
+        emit(BusinessStateError(e.toString()));
+      }
+    }));
+
     on<BusinessEventSave>(((event, emit) async {
       try {
         emit(BusinessStateLoading());
