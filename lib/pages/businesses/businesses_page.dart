@@ -1,3 +1,4 @@
+import 'package:bookify_fe_mhs/routes/router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../bloc/bloc.dart';
@@ -15,9 +16,15 @@ class BusinessesPage extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("BUSINESSES (MHS 1)"),
+      appBar: AppBar(title: const Text("BUSINESSES (MHS 1)")),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          context.pushNamed(Routes.addBusiness);
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('+ Business'),
       ),
+
       body: Column(
         children: [
           Padding(
@@ -40,8 +47,8 @@ class BusinessesPage extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () {
                     context.read<BusinessBloc>().add(
-                          BusinessEventLoad(page: 1, q: searchC.text.trim()),
-                        );
+                      BusinessEventLoad(page: 1, q: searchC.text.trim()),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
@@ -95,8 +102,46 @@ class BusinessesPage extends StatelessWidget {
                               ),
                               child: ListTile(
                                 title: Text(biz.name),
-                                subtitle: Text(biz.city ?? '-'),
-                                trailing: Text(biz.status),
+                                subtitle: Text(
+                                  '${biz.city ?? '-'} • Owner: ${biz.owner?.name ?? '-'}',
+                                ),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(biz.status),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.info_outline),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.detailBusiness,
+                                          extra: biz,
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.edit),
+                                      onPressed: () {
+                                        context.pushNamed(
+                                          Routes.editBusiness,
+                                          extra: biz,
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(width: 8),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete),
+                                      onPressed: () {
+                                        context.read<BusinessBloc>().add(
+                                          BusinessEventDelete(
+                                            biz.id.toString(),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },
@@ -112,11 +157,11 @@ class BusinessesPage extends StatelessWidget {
                                   ? null
                                   : () {
                                       context.read<BusinessBloc>().add(
-                                            BusinessEventLoad(
-                                              page: result.currentPage - 1,
-                                              q: searchC.text.trim(),
-                                            ),
-                                          );
+                                        BusinessEventLoad(
+                                          page: result.currentPage - 1,
+                                          q: searchC.text.trim(),
+                                        ),
+                                      );
                                     },
                               child: const Text("Prev"),
                             ),
@@ -128,11 +173,11 @@ class BusinessesPage extends StatelessWidget {
                                   ? null
                                   : () {
                                       context.read<BusinessBloc>().add(
-                                            BusinessEventLoad(
-                                              page: result.currentPage + 1,
-                                              q: searchC.text.trim(),
-                                            ),
-                                          );
+                                        BusinessEventLoad(
+                                          page: result.currentPage + 1,
+                                          q: searchC.text.trim(),
+                                        ),
+                                      );
                                     },
                               child: const Text("Next"),
                             ),
@@ -142,7 +187,7 @@ class BusinessesPage extends StatelessWidget {
                     ],
                   );
                 }
-                return const Center(child: Text("Silakan muat data bisnis."));
+                return const Center(child: Text("Silakan refresh halaman ini"));
               },
             ),
           ),
