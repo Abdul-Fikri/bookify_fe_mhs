@@ -114,7 +114,10 @@ final router = GoRouter(
         GoRoute(
           path: 'schedules',
           name: Routes.schedules,
-          builder: (context, state) => const SchedulesPage(),
+          builder: (context, state) {
+            final id = state.extra as int? ?? 18;
+            return SchedulesPage(businessId: id);
+          },
           routes: [
             GoRoute(
               path: 'add',

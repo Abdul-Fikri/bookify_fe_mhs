@@ -25,16 +25,32 @@ class BusinessHours {
       businessId: (json['business_id'] as num).toInt(),
       dayOfWeek: (json['day_of_week'] as num).toInt(),
       isClosed: json['is_closed'] == true || json['is_closed'] == 1,
-      openTime: json['open_time']?.toString() ?? '',
-      closeTime: json['close_time']?.toString() ?? '',
+      openTime: json['open_time']?.toString() ?? '09:00',
+      closeTime: json['close_time']?.toString() ?? '17:00',
       createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
     );
   }
 
+  BusinessHours copyWith({
+    bool? isClosed,
+    String? openTime,
+    String? closeTime,
+  }) {
+    return BusinessHours(
+      id: id,
+      businessId: businessId,
+      dayOfWeek: dayOfWeek,
+      isClosed: isClosed ?? this.isClosed,
+      openTime: openTime ?? this.openTime,
+      closeTime: closeTime ?? this.closeTime,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
-      'business_id': businessId,
       'day_of_week': dayOfWeek,
       'is_closed': isClosed,
       'open_time': openTime,
